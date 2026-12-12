@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.playground-bg {
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(57, 255, 20, 0.09) 0%, transparent 55%),
+    linear-gradient(to right, rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.neon-card {
+  box-shadow: 0 0 24px -8px rgba(57, 255, 20, 0.18);
+}
+
+.neon-btn {
+  box-shadow: 0 0 18px -4px rgba(57, 255, 20, 0.55);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-64px) scale(0.95);
+  }
+}
+
+.animate-float-up {
+  animation: floatUp 1.8s ease-out forwards;
+}
