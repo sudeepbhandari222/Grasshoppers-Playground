@@ -1,33 +1,63 @@
-# Clubhouse — Private Party Game Hub
+# 🦗 Grasshopper's Playground (`GRASSP`)
 
-A clean, minimalist, mobile-first multiplayer party hub for 2–8+ friends featuring:
-- **Private Rooms & Invite Links** (5-character room codes + automatic mobile reconnect)
-- **Sketch & Guess** (Touch/mouse canvas, progressive hints, close-guess alerts, Chaos Modifiers)
-- **Guess the Imposter** (Secret word for Innocents, decoy word + hint for Imposter, clue turns, chat debate, voting, and last-chance word steal)
-- **UNO** (Full 2–8 player deck, `+2`/`+4` stacking house rule, Wild color picker, `UNO!` callout & `CATCH!`)
-- **Unified Text Chat + Floating Reactions** & **Persistent Party Cup Leaderboard** + **Custom Friend Word Packs**
+**A real-time, cross-device multiplayer party game hub built for friends on phones, tablets, and laptops.**
+
+🔗 **Live App:** [grasshoppers-playground.netlify.app](https://grasshoppers-playground.netlify.app)  
+⚙️ **Realtime Server:** `https://clubhouse-server.onrender.com`
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, Lucide Icons, HTML5 Canvas
+- **Backend:** Node.js, Express, Socket.IO, TypeScript
+- **Hosting:** Netlify (CDN Frontend) + Render (WebSocket Server) + optional Upstash Redis persistence
+
+---
+
+## Core Features
+
+- **Private Rooms & Instant Invite Links:** 5-character room codes (`/?room=CODE`) with automatic host transfer and `localStorage` session tokens so mobile players seamlessly reconnect after switching apps.
+- **6 Equipable Squad Characters (`GRASSP`):** Custom character avatars, signature colors, and titles (`GunGun`, `Riviera`, `Aashika`, `Sudeep`, `Sijan`, `Prakriti`), with editable display names for guests.
+- **Unified Text Chat & Floating Reactions:** Integrated live chat and animated emoji reactions (`👏`, `😂`, `💀`, `🔥`, `😱`, `❤️`) tailored for mobile portrait and desktop widescreen layouts.
+- **Party Cup & Persistent Leaderboard:** Tracks both tonight's session scores and all-time stats across all 3 games.
+- **Custom Friend Word Packs:** Host-editable inside-joke words for Sketch and decoy/hint pairs for Imposter, mixed randomly into the word pool.
+
+---
+
+## Games & Modes
+
+### 1. 🎨 Sketch & Guess
+- Normalized (`0..1`) HTML5 Canvas pointer/touch stroke streaming so drawings scale crisply between phones and laptops.
+- Progressive letter hints, Levenshtein close-guess alerts, and configurable rounds (`1–5`) and timers (`45s–120s`).
+- **Sketch Chaos Mode (50% random chance per turn):** *Invisible Ink*, *Tiny Brush*, or *One-Stroke Challenge*.
+
+### 2. 🕵️ Guess the Imposter
+- Innocents receive the secret word; the Imposter(s) know their role and receive a related decoy word + category hint.
+- Turn-based clue board, timed text-chat debate, live voting, and a last-chance secret-word steal if caught.
+- **Imposter Chaos Mode:** Optional toggle adding a 20% random chance that *everyone* in the round is an Imposter.
+
+### 3. 🃏 UNO
+- Full 108-card deck supporting 2–10 players simultaneously with auto-reshuffling.
+- Configurable `+2` / `+4` draw stacking, Wild color picker, `YELL UNO!` button, and `CATCH!` penalty mechanic.
+
+---
+
+## Architecture Highlights
+
+- **Authoritative Server State:** Per-player state serialization (`serializeSketchForPlayer`, `serializeImposterForPlayer`, `serializeUnoForPlayer`) ensures secret words, Imposter roles, and opponents' UNO hands are never leaked to other clients.
+- **Split Cloud Deployment:** Static SPA served globally via Netlify (`netlify.toml`) paired with a stateful Socket.IO Node.js service on Render (`render.yaml`).
 
 ---
 
 ## Run Locally
 
 ```bash
+npm install
+npm install --prefix server
+npm install --prefix client
 npm run dev
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:3001`
-
----
-
-## Free Cloud Hosting (Netlify + Render)
-
-1. **Push this folder to a GitHub repository.**
-2. **Deploy Backend on Render (Free):**
-   - Create a new **Web Service** on [Render](https://render.com) connected to your repo (it will auto-detect `render.yaml`).
-   - Copy your Render service URL (e.g., `https://clubhouse-server.onrender.com`).
-3. **Deploy Frontend on Netlify (Free):**
-   - Import the repo on [Netlify](https://app.netlify.com) (it will auto-detect `netlify.toml`).
-   - Add an environment variable in Netlify:
-     - `VITE_SERVER_URL` = `https://clubhouse-server.onrender.com`
-   - Deploy and share your Netlify URL with your friends!
+- **Frontend:** `http://localhost:5173`
+- **Backend:** `http://localhost:3001`
