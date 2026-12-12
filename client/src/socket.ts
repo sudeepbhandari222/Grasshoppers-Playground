@@ -1,6 +1,8 @@
 import { io, Socket } from 'socket.io-client';
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || undefined;
+const SERVER_URL =
+  import.meta.env.VITE_SERVER_URL ||
+  (import.meta.env.PROD ? 'https://clubhouse-server.onrender.com' : undefined);
 
 export const socket: Socket = io(SERVER_URL, {
   autoConnect: true,
