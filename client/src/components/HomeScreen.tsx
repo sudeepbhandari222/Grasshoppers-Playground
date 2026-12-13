@@ -214,6 +214,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <Trophy className="w-3.5 h-3.5 text-[#39FF14]" />
           GRASSP All-Time Leaderboard
         </button>
+
+        <p className="text-center text-[11px] text-slate-500">
+          Built by{' '}
+          <a
+            href="https://sudeep-portfolio-delta.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-[#39FF14] underline underline-offset-2 transition"
+          >
+            Sudeep Bhandari
+          </a>
+        </p>
       </div>
     </div>
   );

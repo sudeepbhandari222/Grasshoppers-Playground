@@ -61,3 +61,7 @@ npm run dev
 
 - **Frontend:** `http://localhost:5173`
 - **Backend:** `http://localhost:3001`
+
+---
+
+Built by **[Sudeep Bhandari](https://sudeep-portfolio-delta.vercel.app/)**.
